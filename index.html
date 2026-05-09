@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>비개발자를 위한 클로드코드 활용</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --primary: #D97757;
+    --primary-dark: #B85F40;
+    --bg: #FAF9F5;
+    --text: #1a1a1a;
+    --muted: #5a5a5a;
+    --card: #ffffff;
+    --border: #ECE9E0;
+  }
+  body {
+    font-family: 'Segoe UI', 'Pretendard', 'Malgun Gothic', sans-serif;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--bg);
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* Header */
+  header {
+    background: rgba(250, 249, 245, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo {
+    font-size: 1.15rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .logo-mark {
+    width: 28px; height: 28px;
+    background: var(--primary);
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+  .nav-links {
+    display: flex;
+    gap: 1.6rem;
+    list-style: none;
+    font-size: 0.95rem;
+  }
+  .nav-links a:hover { color: var(--primary); }
+  .nav-cta {
+    background: var(--primary);
+    color: #fff !important;
+    padding: 0.5rem 1.1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--primary-dark); }
+
+  /* Hero */
+  .hero {
+    padding: 6rem 2rem 5rem;
+    text-align: center;
+    background:
+      radial-gradient(ellipse at top, rgba(217,119,87,0.12), transparent 60%),
+      var(--bg);
+  }
+  .badge {
+    display: inline-block;
+    padding: 0.4rem 0.9rem;
+    background: rgba(217,119,87,0.12);
+    color: var(--primary);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-size: 3rem;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    margin-bottom: 1.2rem;
+    max-width: 820px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero h1 .accent { color: var(--primary); }
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 680px;
+    margin: 0 auto 2.2rem;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 0.9rem 1.8rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.15s, box-shadow 0.2s;
+    display: inline-block;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(217,119,87,0.35);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+
+  /* Sections */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-eyebrow {
+    text-align: center;
+    color: var(--primary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 0.85rem;
+    margin-bottom: 0.7rem;
+  }
+  .section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 0.8rem;
+    letter-spacing: -1px;
+  }
+  .section-desc {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 3rem;
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Why */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .why-card {
+    background: var(--card);
+    padding: 2rem;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .why-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.06);
+    border-color: rgba(217,119,87,0.4);
+  }
+  .why-icon {
+    width: 48px; height: 48px;
+    background: rgba(217,119,87,0.12);
+    color: var(--primary);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .why-card h3 { margin-bottom: 0.5rem; font-size: 1.15rem; }
+  .why-card p { color: var(--muted); font-size: 0.95rem; }
+
+  /* Curriculum */
+  .curriculum { background: #fff; }
+  .week-list {
+    display: grid;
+    gap: 0.8rem;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .week-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .week-item:hover { border-color: var(--primary); }
+  .week-header {
+    padding: 1.1rem 1.4rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    user-select: none;
+  }
+  .week-num {
+    flex-shrink: 0;
+    background: var(--primary);
+    color: #fff;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .week-title {
+    flex: 1;
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+  .week-toggle {
+    color: var(--muted);
+    transition: transform 0.25s;
+    font-size: 1.2rem;
+  }
+  .week-item.open .week-toggle { transform: rotate(45deg); }
+  .week-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    padding: 0 1.4rem 0 4.5rem;
+    color: var(--muted);
+  }
+  .week-item.open .week-body {
+    max-height: 200px;
+    padding-bottom: 1.2rem;
+  }
+  .week-body ul { padding-left: 1.1rem; }
+  .week-body li { margin-bottom: 0.3rem; }
+
+  /* Instructor */
+  .instructor-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.5rem;
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 2rem;
+    align-items: center;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .avatar {
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #D97757, #F4A685);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    color: #fff;
+  }
+  .instructor-box h3 { font-size: 1.4rem; margin-bottom: 0.3rem; }
+  .instructor-role {
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    font-size: 0.95rem;
+  }
+  .instructor-box p { color: var(--muted); }
+  .instructor-image {
+    max-width: 820px;
+    margin: 2rem auto 0;
+    text-align: center;
+  }
+  .instructor-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+  }
+
+  /* Pricing */
+  .pricing { background: #fff; }
+  .price-card {
+    max-width: 480px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #fff 0%, #FBF7F2 100%);
+    border: 2px solid var(--primary);
+    border-radius: 20px;
+    padding: 2.5rem;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(217,119,87,0.15);
+  }
+  .price-tag { color: var(--primary); font-weight: 600; margin-bottom: 0.5rem; }
+  .price-amount {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 0.3rem;
+    letter-spacing: -2px;
+  }
+  .price-old {
+    color: #aaa;
+    text-decoration: line-through;
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
+  }
+  .price-features {
+    list-style: none;
+    text-align: left;
+    margin: 1.5rem 0;
+  }
+  .price-features li {
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed var(--border);
+    color: var(--muted);
+  }
+  .price-features li::before {
+    content: '✓ ';
+    color: var(--primary);
+    font-weight: 700;
+    margin-right: 0.4rem;
+  }
+  .price-features li:last-child { border-bottom: none; }
+
+  /* FAQ */
+  .faq-list { max-width: 780px; margin: 0 auto; display: grid; gap: 0.8rem; }
+  .faq-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+    cursor: pointer;
+  }
+  .faq-q {
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .faq-q::after { content: '+'; color: var(--primary); font-size: 1.4rem; transition: transform 0.2s; }
+  .faq-item.open .faq-q::after { transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, margin-top 0.3s;
+    color: var(--muted);
+  }
+  .faq-item.open .faq-a { max-height: 300px; margin-top: 0.8rem; }
+
+  /* CTA */
+  .cta-final {
+    background: linear-gradient(135deg, #D97757 0%, #B85F40 100%);
+    color: #fff;
+    text-align: center;
+    border-radius: 24px;
+    padding: 4rem 2rem;
+    max-width: 1100px;
+    margin: 4rem auto;
+  }
+  .cta-final h2 { font-size: 2.2rem; margin-bottom: 1rem; letter-spacing: -1px; }
+  .cta-final p { opacity: 0.95; margin-bottom: 2rem; font-size: 1.1rem; }
+  .cta-final .btn-primary {
+    background: #fff;
+    color: var(--primary);
+  }
+  .cta-final .btn-primary:hover { background: #FBF7F2; }
+
+  /* Contact Form */
+  .contact { background: #fff; }
+  .contact-form {
+    max-width: 720px;
+    margin: 0 auto;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.5rem;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.45rem;
+    font-size: 0.95rem;
+  }
+  .form-group label .required { color: var(--primary); margin-left: 0.2rem; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(217,119,87,0.15);
+  }
+  .form-group textarea {
+    resize: vertical;
+    min-height: 130px;
+  }
+  .form-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+  }
+  .form-consent input { margin-top: 0.25rem; }
+  .form-submit {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.05rem;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Responsive */
+  @media (max-width: 720px) {
+    .hero { padding: 4rem 1.2rem 3.5rem; }
+    .hero h1 { font-size: 2rem; }
+    .section-title { font-size: 1.7rem; }
+    section { padding: 3.5rem 1.2rem; }
+    .nav-links { display: none; }
+    .instructor-box {
+      grid-template-columns: 1fr;
+      text-align: center;
+      padding: 2rem;
+    }
+    .avatar { margin: 0 auto; width: 120px; height: 120px; font-size: 3rem; }
+    .cta-final { margin: 2rem 1rem; padding: 3rem 1.5rem; border-radius: 16px; }
+    .contact-form { padding: 1.6rem; }
+    .form-row { grid-template-columns: 1fr; gap: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">
+      <span class="logo-mark">C</span>
+      클로드코드 활용
+    </div>
+    <ul class="nav-links">
+      <li><a href="#why">강의 특징</a></li>
+      <li><a href="#curriculum">커리큘럼</a></li>
+      <li><a href="#instructor">강사</a></li>
+      <li><a href="#pricing">수강료</a></li>
+      <li><a href="#contact">문의</a></li>
+      <li><a href="#apply" class="nav-cta">신청하기</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="badge">🚀 비개발자 전용 트랙</span>
+  <h1>코드를 몰라도 괜찮아요.<br><span class="accent">클로드 코드</span>로 만들면 되니까요.</h1>
+  <p class="hero-sub">기획자, 마케터, 디자이너, 1인 사업가를 위한 실전 AI 코딩 입문 강의.<br>4주 안에 직접 쓸 수 있는 도구를 만들어보세요.</p>
+  <div class="hero-cta">
+    <a href="#apply" class="btn btn-primary">강의 신청하기</a>
+    <a href="#curriculum" class="btn btn-ghost">커리큘럼 보기</a>
+  </div>
+</section>
+
+<section id="why">
+  <div class="container">
+    <div class="section-eyebrow">Why this class</div>
+    <h2 class="section-title">왜 클로드 코드인가요?</h2>
+    <p class="section-desc">단순한 챗봇이 아닙니다. 터미널에서 직접 코드를 작성하고 실행하는 진짜 AI 페어 프로그래머입니다.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">💬</div>
+        <h3>한국어로 지시</h3>
+        <p>"이런 기능을 만들어줘"라고 한국어로 말하면 됩니다. 문법, 함수명, API를 외울 필요가 없어요.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🛠️</div>
+        <h3>실제로 동작</h3>
+        <p>예제가 아닌 진짜 도구를 만듭니다. 자동화 스크립트, 웹페이지, 데이터 분석 결과물을 손에 쥐고 끝나요.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📂</div>
+        <h3>내 파일 위에서</h3>
+        <p>클라우드가 아닌 내 컴퓨터의 실제 파일을 읽고 수정합니다. 업무에 바로 연결됩니다.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🎯</div>
+        <h3>비개발자 시선</h3>
+        <p>"개발자에게 당연한 것"이 처음에는 안 보입니다. 그 간격을 채워드리는 친절한 입문 강의입니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="curriculum" class="curriculum">
+  <div class="container">
+    <div class="section-eyebrow">Curriculum</div>
+    <h2 class="section-title">4주 커리큘럼</h2>
+    <p class="section-desc">매주 1회 2시간, 총 4주. 클릭하면 상세 내용을 볼 수 있습니다.</p>
+    <div class="week-list">
+      <div class="week-item">
+        <div class="week-header">
+          <div class="week-num">1</div>
+          <div class="week-title">시작하기 — 클로드 코드 설치와 첫 대화</div>
+          <div class="week-toggle">+</div>
+        </div>
+        <div class="week-body">
+          <ul>
+            <li>Node.js / 터미널 / 클로드 코드 설치</li>
+            <li>첫 명령어 실행과 기본 사용법</li>
+            <li>"Hello World" 대신 "내 PDF 요약해줘" 실습</li>
+          </ul>
+        </div>
+      </div>
+      <div class="week-item">
+        <div class="week-header">
+          <div class="week-num">2</div>
+          <div class="week-title">파일과 폴더 다루기 — 일상 자동화의 시작</div>
+          <div class="week-toggle">+</div>
+        </div>
+        <div class="week-body">
+          <ul>
+            <li>여러 파일 일괄 변환 / 정리 자동화</li>
+            <li>엑셀 데이터 가공과 보고서 자동 생성</li>
+            <li>스케줄링과 반복 작업 만들기</li>
+          </ul>
+        </div>
+      </div>
+      <div class="week-item">
+        <div class="week-header">
+          <div class="week-num">3</div>
+          <div class="week-title">웹페이지와 작은 앱 만들기</div>
+          <div class="week-toggle">+</div>
+        </div>
+        <div class="week-body">
+          <ul>
+            <li>HTML/CSS/JS 기본 개념 (필요한 만큼만)</li>
+            <li>나만의 랜딩 페이지 한 시간 안에 완성</li>
+            <li>간단한 도구 앱 만들고 배포까지</li>
+          </ul>
+        </div>
+      </div>
+      <div class="week-item">
+        <div class="week-header">
+          <div class="week-num">4</div>
+          <div class="week-title">실전 프로젝트 — 내 업무에 연결하기</div>
+          <div class="week-toggle">+</div>
+        </div>
+        <div class="week-body">
+          <ul>
+            <li>각자의 업무 문제 1가지 선정</li>
+            <li>클로드 코드로 함께 해결</li>
+            <li>이후 혼자서도 쓸 수 있는 워크플로우 정착</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="instructor">
+  <div class="container">
+    <div class="section-eyebrow">Instructor</div>
+    <h2 class="section-title">강사 소개</h2>
+    <div class="instructor-box">
+      <div class="avatar">🧑‍🏫</div>
+      <div>
+        <h3>강주경</h3>
+        <div class="instructor-role">AI 프로덕트 빌더 · 10년차 개발자</div>
+        <p>스타트업 CTO 출신으로 5년간 비개발자 대상 코딩 교육을 진행해 왔습니다. 가르친 수강생만 1,200여 명. "기술이 아닌 사람에게 맞추는 수업"을 만듭니다.</p>
+      </div>
+    </div>
+    <div class="instructor-image">
+      <img src="01.png" alt="강사 소개 이미지">
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing">
+  <div class="container">
+    <div class="section-eyebrow">Pricing</div>
+    <h2 class="section-title">수강료</h2>
+    <p class="section-desc">얼리버드 한정 50% 할인이 진행 중입니다.</p>
+    <div class="price-card">
+      <div class="price-tag">🔥 얼리버드 (선착순 30명)</div>
+      <div class="price-amount">₩149,000</div>
+      <div class="price-old">정가 ₩298,000</div>
+      <ul class="price-features">
+        <li>4주 라이브 강의 (총 8시간)</li>
+        <li>주차별 실습 자료 및 템플릿</li>
+        <li>전용 디스코드 채널 평생 액세스</li>
+        <li>강의 후 1:1 30분 코칭 1회</li>
+        <li>다시보기 영상 6개월 제공</li>
+      </ul>
+      <a href="#apply" class="btn btn-primary" style="width:100%;">지금 신청하기</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-eyebrow">FAQ</div>
+    <h2 class="section-title">자주 묻는 질문</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">정말 코드를 한 줄도 몰라도 따라갈 수 있나요?</div>
+        <div class="faq-a">네. 강의 자체가 "코드를 모르는 사람"을 기준으로 설계되었습니다. 터미널 켜는 법부터 차근차근 시작합니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">맥북이 없으면 안 되나요?</div>
+        <div class="faq-a">윈도우, 맥 모두 가능합니다. 첫 주 수업에서 OS별 설치 가이드를 함께 진행합니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">클로드 API 비용은 별도인가요?</div>
+        <div class="faq-a">네, Anthropic 사용료(월 $20 Pro 권장)는 수강생이 직접 결제합니다. 강의에서는 비용을 아끼는 사용 팁도 함께 알려드립니다.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">수업을 못 들으면 환불이 되나요?</div>
+        <div class="faq-a">첫 주 수강 후 7일 이내 100% 환불 가능합니다. 그 이후에는 진행 회차를 제외하고 일할 환불됩니다.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="apply">
+  <div class="cta-final">
+    <h2>다음 기수, 6월 3일 시작</h2>
+    <p>30명 한정 — 지금이 가장 빠른 시작입니다.</p>
+    <a href="#" class="btn btn-primary" id="applyBtn">얼리버드로 신청하기 →</a>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="container">
+    <div class="section-eyebrow">Contact</div>
+    <h2 class="section-title">솔루션 문의</h2>
+    <p class="section-desc">기업 맞춤 클로드 코드 도입·교육 솔루션을 제공합니다. 아래 폼으로 문의 주시면 1영업일 내 답변드립니다.</p>
+    <form class="contact-form" id="contactForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="cf-name">이름<span class="required">*</span></label>
+          <input type="text" id="cf-name" name="name" required placeholder="홍길동">
+        </div>
+        <div class="form-group">
+          <label for="cf-company">회사명<span class="required">*</span></label>
+          <input type="text" id="cf-company" name="company" required placeholder="(주)클로드코드">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="cf-email">이메일<span class="required">*</span></label>
+          <input type="email" id="cf-email" name="email" required placeholder="name@company.com">
+        </div>
+        <div class="form-group">
+          <label for="cf-phone">연락처</label>
+          <input type="tel" id="cf-phone" name="phone" placeholder="010-1234-5678">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="cf-solution">관심 솔루션<span class="required">*</span></label>
+        <select id="cf-solution" name="solution" required>
+          <option value="">선택해 주세요</option>
+          <option value="enterprise-training">기업 임직원 교육 프로그램</option>
+          <option value="custom-workflow">업무 자동화 워크플로우 구축</option>
+          <option value="ai-consulting">AI 도입 컨설팅</option>
+          <option value="custom-tool">맞춤형 사내 AI 도구 개발</option>
+          <option value="other">기타 (내용에 기재)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="cf-message">문의 내용<span class="required">*</span></label>
+        <textarea id="cf-message" name="message" required placeholder="도입 규모, 인원, 일정 등 알려주시면 더 정확한 제안이 가능합니다."></textarea>
+      </div>
+      <label class="form-consent">
+        <input type="checkbox" id="cf-consent" required>
+        <span>개인정보 수집·이용에 동의합니다. 수집된 정보는 문의 응대 목적으로만 사용되며 1년간 보관됩니다.</span>
+      </label>
+      <button type="submit" class="btn btn-primary form-submit">문의 보내기</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p><strong>비개발자를 위한 클로드코드 활용</strong></p>
+  <p style="margin-top:0.4rem;">© 2026 Claude Code Class. All rights reserved.</p>
+</footer>
+
+<script>
+  // 부드러운 스크롤
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const href = a.getAttribute('href');
+      if (href === '#') return;
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // 커리큘럼 아코디언
+  document.querySelectorAll('.week-item').forEach(item => {
+    item.querySelector('.week-header').addEventListener('click', () => {
+      item.classList.toggle('open');
+    });
+  });
+
+  // FAQ 아코디언
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.addEventListener('click', () => item.classList.toggle('open'));
+  });
+
+  // 신청 버튼
+  document.getElementById('applyBtn').addEventListener('click', e => {
+    e.preventDefault();
+    alert('신청 폼으로 연결될 예정입니다. (예: 구글폼 / 결제 페이지)');
+  });
+
+  // 문의 폼
+  document.getElementById('contactForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const data = new FormData(e.target);
+    const name = data.get('name');
+    const solution = e.target.querySelector('#cf-solution').selectedOptions[0].text;
+    alert(`${name}님, 문의가 접수되었습니다.\n관심 솔루션: ${solution}\n1영업일 내 회신드리겠습니다.`);
+    e.target.reset();
+  });
+</script>
+
+</body>
+</html>
